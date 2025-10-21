@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>NodeMCU32 LED Control</title>
+</head>
+<body>
+  <h1>Control the LED</h1>
+  <button id="toggleButton" onclick="toggleLED()">Toggle LED</button>
+
+  <script>
+    function toggleLED() {
+      fetch("/toggle")
+        .then(response => {
+          if (!response.ok) {
+            throw new Error('Network response was not ok');
+          }
+          return response.json();
+        })
+        .then(data => {
+          console.log(data);
+        })
+        .catch(error => {
+          console.error('There was a problem with the fetch operation:', error);
+        });
+    }
+  </script>
+</body>
+</html>
